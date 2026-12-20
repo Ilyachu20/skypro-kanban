@@ -274,7 +274,6 @@ body {
   color: #FFFFFF;
 }
 
-.pop-user-set:target,
 .pop-exit:target,
 .pop-new-card:target,
 .pop-browse:target {
@@ -1027,6 +1026,12 @@ body {
 }
 
 .header__user {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
   height: 20px;
   display: flex;
   flex-wrap: nowrap;
@@ -1051,7 +1056,7 @@ body {
 }
 
 .header__pop-user-set {
-  display: none;
+  display: block;
   position: absolute;
   top: 61px;
   right: 0;
@@ -1069,6 +1074,15 @@ body {
 .main {
   width: 100%;
   background-color: #EAEEF6;
+}
+
+.main__loading {
+  min-height: calc(100vh - 70px);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 500;
+  color: #565EEF;
 }
 
 .main__block {

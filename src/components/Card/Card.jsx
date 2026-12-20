@@ -1,11 +1,17 @@
+const topicColors = {
+  "Web Design": "_orange",
+  Research: "_green",
+  Copywriting: "_purple",
+};
 
-function Card({ color, theme }) {
+function Card({ topic, title, date }) {
+  const color = topicColors[topic];
   return (
     <div className="cards__item">
       <div className="cards__card card">
         <div className="card__group">
           <div className={`card__theme ${color}`}>
-            <p className={color}>{theme}</p>
+            <p className={color}>{topic}</p>
           </div>
           <a href="#popBrowse" target="_self">
             <div className="card__btn">
@@ -17,7 +23,7 @@ function Card({ color, theme }) {
         </div>
         <div className="card__content">
           <a href="" target="_blank">
-            <h3 className="card__title">Название задачи</h3>
+            <h3 className="card__title">{title}</h3>
           </a>
           <div className="card__date">
             <svg
@@ -48,7 +54,7 @@ function Card({ color, theme }) {
                 </clipPath>
               </defs>
             </svg>
-            <p>30.10.23</p>
+            <p>{date}</p>
           </div>
         </div>
       </div>
