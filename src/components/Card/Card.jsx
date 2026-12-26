@@ -1,31 +1,22 @@
-const topicColors = {
-  "Web Design": "_orange",
-  Research: "_green",
-  Copywriting: "_purple",
-};
+import * as S from "./Card.styled";
 
 function Card({ topic, title, date }) {
-  const color = topicColors[topic];
   return (
-    <div className="cards__item">
-      <div className="cards__card card">
-        <div className="card__group">
-          <div className={`card__theme ${color}`}>
-            <p className={color}>{topic}</p>
-          </div>
-          <a href="#popBrowse" target="_self">
-            <div className="card__btn">
-              <div></div>
-              <div></div>
-              <div></div>
-            </div>
-          </a>
-        </div>
-        <div className="card__content">
+    <S.Item>
+      <S.Card>
+        <S.Group>
+          <S.Topic $topic={topic}>{topic}</S.Topic>
+          <S.Menu href="#popBrowse" aria-label={`Открыть задачу «${title}»`}>
+            <span />
+            <span />
+            <span />
+          </S.Menu>
+        </S.Group>
+        <S.Content>
           <a href="" target="_blank">
-            <h3 className="card__title">{title}</h3>
+            <S.Title>{title}</S.Title>
           </a>
-          <div className="card__date">
+          <S.Date>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="13"
@@ -55,10 +46,10 @@ function Card({ topic, title, date }) {
               </defs>
             </svg>
             <p>{date}</p>
-          </div>
-        </div>
-      </div>
-    </div>
+          </S.Date>
+        </S.Content>
+      </S.Card>
+    </S.Item>
   );
 }
 
