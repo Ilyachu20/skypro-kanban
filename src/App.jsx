@@ -1,4 +1,5 @@
-import "./App.css";
+import * as S from "./App.styled";
+import "./TaskPopups.css";
 import PopExit from "./components/PopExit/PopExit";
 import PopNewCard from "./components/PopNewCard/PopNewCard";
 import PopBrowse from "./components/PopBrowse/PopBrowse";
@@ -7,7 +8,8 @@ import Main from "./components/Main/Main";
 
 function App() {
   return (
-    <div className="wrapper">
+    <S.Wrapper>
+      <S.GlobalStyle />
       {/* pop-up start */}
 
       <PopExit />
@@ -22,8 +24,8 @@ function App() {
 
       <Main />
 
-      <section id="spacer"></section>
-    </div>
+      <S.Spacer />
+    </S.Wrapper>
   );
 }
 

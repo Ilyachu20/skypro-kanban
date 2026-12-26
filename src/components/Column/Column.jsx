@@ -1,14 +1,11 @@
+import * as S from "./Column.styled";
 
-function Column({ title, className = "main__column", children }) {
+function Column({ title, children }) {
   return (
-    <div className={className}>
-      <div className="column__title">
-        <p>{title}</p>
-      </div>
-      <div className="cards">
-        {children}
-      </div>
-    </div>
+    <S.Column>
+      <S.Title>{title}</S.Title>
+      <S.Cards>{children}</S.Cards>
+    </S.Column>
   );
 }
 

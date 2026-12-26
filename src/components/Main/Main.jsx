@@ -1,3 +1,5 @@
+import * as S from "./Main.styled";
+import { Container } from "../../App.styled";
 import { useEffect, useState } from "react";
 import { cardList } from "../../../data";
 import Column from "../Column/Column";
@@ -20,13 +22,13 @@ function Main() {
   }, []);
 
   return (
-    <main className="main">
-      <div className="container">
+    <S.Main>
+      <Container>
         {isLoading ? (
-          <p className="main__loading" role="status">Данные загружаются</p>
+          <S.Loading role="status">Данные загружаются</S.Loading>
         ) : (
-          <div className="main__block">
-            <div className="main__content">
+          <S.Block>
+            <S.Content>
               {statuses.map((status) => (
                 <Column key={status} title={status}>
                   {cardList
@@ -41,11 +43,11 @@ function Main() {
                     ))}
                 </Column>
               ))}
-            </div>
-          </div>
+            </S.Content>
+          </S.Block>
         )}
-      </div>
-    </main>
+      </Container>
+    </S.Main>
   );
 }
 
