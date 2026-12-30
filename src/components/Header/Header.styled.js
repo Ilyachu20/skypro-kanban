@@ -4,7 +4,7 @@ import { Button } from "../Button/Button.styled";
 export const Header = styled.header`
   width: 100%;
   margin: 0 auto;
-  background-color: #FFFFFF;
+  background-color: #ffffff;
 `;
 
 export const Block = styled.div`
@@ -54,6 +54,8 @@ export const NewTask = styled(Button)`
 `;
 
 export const User = styled.button`
+  max-width: 118px;
+  overflow: hidden;
   background: transparent;
   border: none;
   padding: 0;
@@ -67,7 +69,7 @@ export const User = styled.button`
   justify-content: center;
   font-size: 14px;
   line-height: 20px;
-  color: #565EEF;
+  color: #565eef;
 
   &::after {
     content: "";

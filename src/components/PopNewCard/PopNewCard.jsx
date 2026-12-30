@@ -1,20 +1,43 @@
+import { Link } from "react-router-dom";
+import { useState } from "react";
+import { categories } from "../../tasks";
 import Calendar from "../Calendar/Calendar";
+import { Modal } from "../Task.styled";
 
-function PopNewCard() {
+function PopNewCard({ onCreate }) {
+  const [date, setDate] = useState("");
+  const [topic, setTopic] = useState("Web Design");
+  function submit(event) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    onCreate({
+      title: data.get("name").trim(),
+      description: data.get("text"),
+      topic,
+      date: date || "Без срока",
+    });
+  }
+
   return (
-    <div className="pop-new-card" id="popNewCard">
+    <Modal
+      role="dialog"
+      aria-modal="true"
+      aria-label="Создание задачи"
+      className="pop-new-card"
+      id="popNewCard"
+    >
       <div className="pop-new-card__container">
         <div className="pop-new-card__block">
           <div className="pop-new-card__content">
             <h3 className="pop-new-card__ttl">Создание задачи</h3>
-            <a href="#" className="pop-new-card__close">
+            <Link to="/" aria-label="Закрыть" className="pop-new-card__close">
               &#10006;
-            </a>
+            </Link>
             <div className="pop-new-card__wrap">
               <form
                 className="pop-new-card__form form-new"
                 id="formNewCard"
-                action="#"
+                onSubmit={submit}
               >
                 <div className="form-new__block">
                   <label htmlFor="formTitle" className="subttl">
@@ -27,6 +50,9 @@ function PopNewCard() {
                     id="formTitle"
                     placeholder="Введите название задачи..."
                     autoFocus
+                    required
+                    pattern={".*\\S.*"}
+                    maxLength={70}
                   />
                 </div>
                 <div className="form-new__block">
@@ -41,30 +67,36 @@ function PopNewCard() {
                   ></textarea>
                 </div>
               </form>
-              <Calendar />
-
+              <Calendar date={date} onChange={setDate} />
             </div>
             <div className="pop-new-card__categories categories">
               <p className="categories__p subttl">Категория</p>
               <div className="categories__themes">
-                <div className="categories__theme _orange _active-category">
-                  <p className="_orange">Web Design</p>
-                </div>
-                <div className="categories__theme _green">
-                  <p className="_green">Research</p>
-                </div>
-                <div className="categories__theme _purple">
-                  <p className="_purple">Copywriting</p>
-                </div>
+                {Object.entries(categories).map(([name, color]) => (
+                  <button
+                    key={name}
+                    type="button"
+                    aria-pressed={name === topic}
+                    onClick={() => setTopic(name)}
+                    className={`categories__theme ${color} ${name === topic ? "_active-category" : ""}`}
+                  >
+                    <span>{name}</span>
+                  </button>
+                ))}
               </div>
             </div>
-            <button className="form-new__create _hover01" id="btnCreate">
+            <button
+              className="form-new__create _hover01"
+              id="btnCreate"
+              type="submit"
+              form="formNewCard"
+            >
               Создать задачу
             </button>
           </div>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
 

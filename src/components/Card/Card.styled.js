@@ -19,7 +19,7 @@ export const Item = styled.div`
 export const Card = styled.div`
   width: 220px;
   height: 130px;
-  background-color: #FFFFFF;
+  background-color: #ffffff;
   border-radius: 10px;
   display: flex;
   flex-direction: column;
@@ -61,11 +61,16 @@ export const Menu = styled.a`
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background-color: #94A6BE;
+    background-color: #94a6be;
   }
 `;
 
 export const Title = styled.h3`
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   font-size: 14px;
   font-weight: 500;
   line-height: 18px;
@@ -94,7 +99,7 @@ export const Date = styled.div`
     margin-left: 6px;
     font-size: 10px;
     line-height: 13px;
-    color: #94A6BE;
+    color: #94a6be;
     letter-spacing: 0.2px;
   }
 `;

@@ -1,19 +1,17 @@
 import styled from "styled-components";
 
 export const Overlay = styled.div`
-  display: none;
+  display: block;
   width: 100%;
   height: 100%;
   min-width: 320px;
   min-height: 100vh;
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   z-index: 5;
 
-  &:target {
-    display: block;
-  }
+  overflow: auto;
 `;
 
 export const Container = styled.div`
@@ -31,12 +29,12 @@ export const Container = styled.div`
 export const Dialog = styled.div`
   display: block;
   margin: 0 auto;
-  background-color: #FFFFFF;
+  background-color: #ffffff;
   max-width: 370px;
   width: 100%;
   padding: 50px 60px;
   border-radius: 10px;
-  border: 0.7px solid #D4DBE5;
+  border: 0.7px solid #d4dbe5;
   box-shadow: 0px 4px 67px -12px rgba(0, 0, 0, 0.13);
 
   @media (max-width: 375px) {
@@ -59,8 +57,12 @@ export const Actions = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  button {
+    border: none;
+  }
 
-  a {
+  a,
+  button {
     width: 153px;
     letter-spacing: -0.14px;
   }
@@ -68,7 +70,8 @@ export const Actions = styled.div`
   @media (max-width: 375px) {
     flex-direction: column;
 
-    a {
+    a,
+    button {
       flex: none;
       width: 100%;
       height: 40px;

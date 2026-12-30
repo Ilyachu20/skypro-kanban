@@ -1,9 +1,10 @@
+import { Link } from "react-router-dom";
 import * as S from "./Header.styled";
 import { Container } from "../../App.styled";
 import { useState } from "react";
 import PopUser from "../PopUser/PopUser";
 
-function Header() {
+function Header({ user }) {
   const [isUserOpen, setIsUserOpen] = useState(false);
 
   return (
@@ -11,17 +12,17 @@ function Header() {
       <Container>
         <S.Block>
           <S.Logo>
-            <a href="" target="_self">
+            <Link to="/">
               <img src="/images/logo.png" alt="logo" />
-            </a>
+            </Link>
           </S.Logo>
           <S.Logo $dark>
-            <a href="" target="_self">
+            <Link to="/">
               <img src="/images/logo_dark.png" alt="logo" />
-            </a>
+            </Link>
           </S.Logo>
           <S.Nav>
-            <S.NewTask id="btnMainNew" href="#popNewCard">
+            <S.NewTask id="btnMainNew" as={Link} to="/new-card">
               Создать новую задачу
             </S.NewTask>
             <S.User
@@ -29,9 +30,9 @@ function Header() {
               aria-expanded={isUserOpen}
               onClick={() => setIsUserOpen((open) => !open)}
             >
-              Ivan Ivanov
+              {user.name}
             </S.User>
-            {isUserOpen && <PopUser />}
+            {isUserOpen && <PopUser user={user} />}
           </S.Nav>
         </S.Block>
       </Container>
