@@ -1,31 +1,27 @@
-const topicColors = {
-  "Web Design": "_orange",
-  Research: "_green",
-  Copywriting: "_purple",
-};
+import { Link } from "react-router-dom";
+import * as S from "./Card.styled";
 
-function Card({ topic, title, date }) {
-  const color = topicColors[topic];
+function Card({ id, topic, title, date }) {
   return (
-    <div className="cards__item">
-      <div className="cards__card card">
-        <div className="card__group">
-          <div className={`card__theme ${color}`}>
-            <p className={color}>{topic}</p>
-          </div>
-          <a href="#popBrowse" target="_self">
-            <div className="card__btn">
-              <div></div>
-              <div></div>
-              <div></div>
-            </div>
-          </a>
-        </div>
-        <div className="card__content">
-          <a href="" target="_blank">
-            <h3 className="card__title">{title}</h3>
-          </a>
-          <div className="card__date">
+    <S.Item>
+      <S.Card>
+        <S.Group>
+          <S.Topic $topic={topic}>{topic}</S.Topic>
+          <S.Menu
+            as={Link}
+            to={`/card/${id}`}
+            aria-label={`Открыть задачу «${title}»`}
+          >
+            <span />
+            <span />
+            <span />
+          </S.Menu>
+        </S.Group>
+        <S.Content>
+          <Link to={`/card/${id}`}>
+            <S.Title>{title}</S.Title>
+          </Link>
+          <S.Date>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="13"
@@ -55,10 +51,10 @@ function Card({ topic, title, date }) {
               </defs>
             </svg>
             <p>{date}</p>
-          </div>
-        </div>
-      </div>
-    </div>
+          </S.Date>
+        </S.Content>
+      </S.Card>
+    </S.Item>
   );
 }
 

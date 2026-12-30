@@ -1,17 +1,11 @@
+import * as S from "./Main.styled";
+import { Container } from "../../App.styled";
 import { useEffect, useState } from "react";
-import { cardList } from "../../../data";
+import { statuses } from "../../tasks";
 import Column from "../Column/Column";
 import Card from "../Card/Card";
 
-const statuses = [
-  "Без статуса",
-  "Нужно сделать",
-  "В работе",
-  "Тестирование",
-  "Готово",
-];
-
-function Main() {
+function Main({ cards }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -20,20 +14,21 @@ function Main() {
   }, []);
 
   return (
-    <main className="main">
-      <div className="container">
+    <S.Main>
+      <Container>
         {isLoading ? (
-          <p className="main__loading" role="status">Данные загружаются</p>
+          <S.Loading role="status">Данные загружаются</S.Loading>
         ) : (
-          <div className="main__block">
-            <div className="main__content">
+          <S.Block>
+            <S.Content>
               {statuses.map((status) => (
                 <Column key={status} title={status}>
-                  {cardList
+                  {cards
                     .filter((card) => card.status === status)
                     .map((card) => (
                       <Card
                         key={card.id}
+                        id={card.id}
                         topic={card.topic}
                         title={card.title}
                         date={card.date}
@@ -41,11 +36,11 @@ function Main() {
                     ))}
                 </Column>
               ))}
-            </div>
-          </div>
+            </S.Content>
+          </S.Block>
         )}
-      </div>
-    </main>
+      </Container>
+    </S.Main>
   );
 }
 

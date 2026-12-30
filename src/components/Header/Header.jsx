@@ -1,40 +1,42 @@
+import { Link } from "react-router-dom";
+import * as S from "./Header.styled";
+import { Container } from "../../App.styled";
 import { useState } from "react";
 import PopUser from "../PopUser/PopUser";
 
-function Header() {
+function Header({ user }) {
   const [isUserOpen, setIsUserOpen] = useState(false);
 
   return (
-    <header className="header">
-      <div className="container">
-        <div className="header__block">
-          <div className="header__logo _show _light">
-            <a href="" target="_self">
+    <S.Header>
+      <Container>
+        <S.Block>
+          <S.Logo>
+            <Link to="/">
               <img src="/images/logo.png" alt="logo" />
-            </a>
-          </div>
-          <div className="header__logo _dark">
-            <a href="" target="_self">
+            </Link>
+          </S.Logo>
+          <S.Logo $dark>
+            <Link to="/">
               <img src="/images/logo_dark.png" alt="logo" />
-            </a>
-          </div>
-          <nav className="header__nav">
-            <button className="header__btn-main-new _hover01" id="btnMainNew">
-              <a href="#popNewCard">Создать новую задачу</a>
-            </button>
-            <button
+            </Link>
+          </S.Logo>
+          <S.Nav>
+            <S.NewTask id="btnMainNew" as={Link} to="/new-card">
+              Создать новую задачу
+            </S.NewTask>
+            <S.User
               type="button"
-              className="header__user _hover02"
               aria-expanded={isUserOpen}
               onClick={() => setIsUserOpen((open) => !open)}
             >
-              Ivan Ivanov
-            </button>
-            {isUserOpen && <PopUser />}
-          </nav>
-        </div>
-      </div>
-    </header>
+              {user.name}
+            </S.User>
+            {isUserOpen && <PopUser user={user} />}
+          </S.Nav>
+        </S.Block>
+      </Container>
+    </S.Header>
   );
 }
 
