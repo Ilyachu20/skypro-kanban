@@ -1,21 +1,26 @@
+import { Link } from "react-router-dom";
 import * as S from "./Card.styled";
 
-function Card({ topic, title, date }) {
+function Card({ id, topic, title, date }) {
   return (
     <S.Item>
       <S.Card>
         <S.Group>
           <S.Topic $topic={topic}>{topic}</S.Topic>
-          <S.Menu href="#popBrowse" aria-label={`Открыть задачу «${title}»`}>
+          <S.Menu
+            as={Link}
+            to={`/card/${id}`}
+            aria-label={`Открыть задачу «${title}»`}
+          >
             <span />
             <span />
             <span />
           </S.Menu>
         </S.Group>
         <S.Content>
-          <a href="" target="_blank">
+          <Link to={`/card/${id}`}>
             <S.Title>{title}</S.Title>
-          </a>
+          </Link>
           <S.Date>
             <svg
               xmlns="http://www.w3.org/2000/svg"

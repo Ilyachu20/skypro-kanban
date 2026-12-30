@@ -1,102 +1,114 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { categories, statuses } from "../../tasks";
 import Calendar from "../Calendar/Calendar";
+import { Button, OutlineButton } from "../Button/Button.styled";
+import { Modal, Actions } from "../Task.styled";
 
-function PopBrowse() {
+export default function PopBrowse({ task, editing, onSave, onDelete }) {
+  const [status, setStatus] = useState(task.status);
+  const [date, setDate] = useState(task.date === "Без срока" ? "" : task.date);
+  const path = "/card/" + task.id;
+  function submit(event) {
+    event.preventDefault();
+    if (!editing) return;
+    const data = new FormData(event.currentTarget);
+    onSave({
+      title: data.get("title").trim(),
+      description: data.get("description"),
+      status,
+      date: date || "Без срока",
+    });
+  }
   return (
-    <div className="pop-browse" id="popBrowse">
+    <Modal
+      role="dialog"
+      aria-modal="true"
+      aria-label={editing ? "Редактирование задачи" : "Просмотр задачи"}
+      className="pop-browse"
+    >
       <div className="pop-browse__container">
         <div className="pop-browse__block">
-          <div className="pop-browse__content">
+          <form className="pop-browse__content" onSubmit={submit}>
             <div className="pop-browse__top-block">
-              <h3 className="pop-browse__ttl">Название задачи</h3>
-              <div className="categories__theme theme-top _orange _active-category">
-                <p className="_orange">Web Design</p>
-              </div>
+              {editing ? (
+                <input
+                  className="form-new__input"
+                  name="title"
+                  aria-label="Название задачи"
+                  required
+                  pattern={".*\\S.*"}
+                  maxLength={70}
+                  defaultValue={task.title}
+                />
+              ) : (
+                <h3 className="pop-browse__ttl">{task.title}</h3>
+              )}
+              <span className={`categories__theme ${categories[task.topic]}`}>
+                {task.topic}
+              </span>
             </div>
-            <div className="pop-browse__status status">
+            <div className="status">
               <p className="status__p subttl">Статус</p>
               <div className="status__themes">
-                <div className="status__theme _hide">
-                  <p>Без статуса</p>
-                </div>
-                <div className="status__theme _gray">
-                  <p className="_gray">Нужно сделать</p>
-                </div>
-                <div className="status__theme _hide">
-                  <p>В работе</p>
-                </div>
-                <div className="status__theme _hide">
-                  <p>Тестирование</p>
-                </div>
-                <div className="status__theme _hide">
-                  <p>Готово</p>
-                </div>
+                {editing ? (
+                  statuses.map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      aria-pressed={item === status}
+                      onClick={() => setStatus(item)}
+                      className={`status__theme ${item === status ? "_gray" : ""}`}
+                    >
+                      {item}
+                    </button>
+                  ))
+                ) : (
+                  <span className="status__theme _gray">{task.status}</span>
+                )}
               </div>
             </div>
             <div className="pop-browse__wrap">
-              <form
-                className="pop-browse__form form-browse"
-                id="formBrowseCard"
-                action="#"
-              >
-                <div className="form-browse__block">
-                  <label htmlFor="textArea01" className="subttl">
-                    Описание задачи
-                  </label>
-                  <textarea
-                    className="form-browse__area"
-                    name="text"
-                    id="textArea01"
-                    readOnly
-                    placeholder="Введите описание задачи..."
-                  ></textarea>
-                </div>
-              </form>
-              <Calendar browse />
-
+              <label className="pop-browse__form subttl">
+                Описание задачи
+                <textarea
+                  name="description"
+                  className="form-browse__area"
+                  readOnly={!editing}
+                  defaultValue={task.description}
+                  placeholder="Введите описание задачи..."
+                />
+              </label>
+              <Calendar
+                date={editing ? date : task.date}
+                onChange={editing ? setDate : undefined}
+              />
             </div>
-            <div className="theme-down__categories theme-down">
-              <p className="categories__p subttl">Категория</p>
-              <div className="categories__theme _orange _active-category">
-                <p className="_orange">Web Design</p>
-              </div>
-            </div>
-            <div className="pop-browse__btn-browse ">
-              <div className="btn-group">
-                <button className="btn-browse__edit _btn-bor _hover03">
-                  <a href="#">Редактировать задачу</a>
-                </button>
-                <button className="btn-browse__delete _btn-bor _hover03">
-                  <a href="#">Удалить задачу</a>
-                </button>
-              </div>
-              <button className="btn-browse__close _btn-bg _hover01">
-                <a href="#">Закрыть</a>
-              </button>
-            </div>
-            <div className="pop-browse__btn-edit _hide">
-              <div className="btn-group">
-                <button className="btn-edit__edit _btn-bg _hover01">
-                  <a href="#">Сохранить</a>
-                </button>
-                <button className="btn-edit__edit _btn-bor _hover03">
-                  <a href="#">Отменить</a>
-                </button>
-                <button
-                  className="btn-edit__delete _btn-bor _hover03"
-                  id="btnDelete"
-                >
-                  <a href="#">Удалить задачу</a>
-                </button>
-              </div>
-              <button className="btn-edit__close _btn-bg _hover01">
-                <a href="#">Закрыть</a>
-              </button>
-            </div>
-          </div>
+            <Actions>
+              {editing ? (
+                <>
+                  <Button as="button" type="submit">
+                    Сохранить
+                  </Button>
+                  <OutlineButton as={Link} to={path} replace>
+                    Отменить
+                  </OutlineButton>
+                </>
+              ) : (
+                <OutlineButton as={Link} to={path + "/edit"}>
+                  Редактировать задачу
+                </OutlineButton>
+              )}
+              <OutlineButton as="button" type="button" onClick={onDelete}>
+                Удалить задачу
+              </OutlineButton>
+              <Button as={Link} to="/" replace>
+                Закрыть
+              </Button>
+            </Actions>
+          </form>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 }
-
-export default PopBrowse;
